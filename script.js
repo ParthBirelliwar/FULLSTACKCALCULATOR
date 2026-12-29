@@ -1,31 +1,40 @@
-async function calculate() {
-    let num1 = document.getElementById("num1").value;
-    let num2 = document.getElementById("num2").value;
-    let operator = document.getElementById("operator").value;
+function calculate() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    let op = document.getElementById("operator").value;
     let result = document.getElementById("result");
 
-    if (num1 === "" || num2 === "") {
+    if (
+        document.getElementById("num1").value === "" ||
+        document.getElementById("num2").value === ""
+    ) {
         result.innerText = "Please enter both numbers";
         return;
     }
 
-    try {
-        let response = await fetch(
-            "/calculate?a=" + encodeURIComponent(num1) +
-            "&b=" + encodeURIComponent(num2) +
-            "&op=" + encodeURIComponent(operator)
-        );
+    let answer;
 
-        let data = await response.json();
+    switch (op) {
+        case "+":
+            answer = a + b;
+            break;
 
-        if (!response.ok) {
-            result.innerText = data.error || "Calculation failed";
-            return;
-        }
+        case "-":
+            answer = a - b;
+            break;
 
-        result.innerText = "Result: " + data.result;
+        case "*":
+            answer = a * b;
+            break;
+
+        case "/":
+            if (b === 0) {
+                result.innerText = "Cannot divide by zero";
+                return;
+            }
+            answer = a / b;
+            break;
     }
-    catch (error) {
-        result.innerText = "Cannot connect to backend";
-    }
+
+    result.innerText = "Result: " + answer;
 }
